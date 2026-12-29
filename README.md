@@ -6,7 +6,17 @@ Choose how much of your AI plan to keep. When there is room, your assistant find
 
 [中文说明](README.zh-CN.md) · [Skill](skills/one-for-all/SKILL.md) · [MIT license](LICENSE)
 
-## Try it
+## Need help?
+
+**[Ask from your phone](https://tomfairmind.github.io/one-for-all/)** · [中文求助](https://tomfairmind.github.io/one-for-all/?lang=zh) · [Public board](https://github.com/TomFairMind/one-for-all/issues)
+
+1. Describe what you want, where you got stuck and what result would help. Any language is fine. Never include private details or files.
+2. Preview your words and opt in to AI-assisted help. Copy the text before signing in. On GitHub, check the draft and choose **Create** to publish it publicly under your username. Follow the issue for replies. When it is solved, close it or add **#Solved**.
+3. No GitHub account? Copy or share the draft in one community that welcomes AI help. Keep **#OneForAllHelp** and the request code. This does not submit anything to the board. Finding a volunteer or getting a reply is never guaranteed.
+
+Your text stays in the page until you choose an action. Continuing to GitHub puts the draft in the destination URL, which may be saved in browser history. For very long drafts, copy the whole text, keep the first line as the title and paste the rest into the description. The form has no tracker or credential prompt. Its checks cannot catch every personal detail.
+
+## Want to help?
 
 Copy this into a compatible AI assistant such as Codex.
 
@@ -40,6 +50,12 @@ The reserve is a planning estimate. Actual usage can vary, and a scheduled wake 
 - **Claude** needs a host that provides fresh usage readings and reset times, such as an existing status line with a verified sample time. Unattended use depends on that connection. This skill never installs a status line or reads login secrets.
 - Automatic mode also needs a scheduler with access to the skill, current readings and task history. A local schedule may require your computer and app to be running. Downloading files alone does not activate it. If a requirement is missing, your assistant should say which one and offer a manual draft.
 
+## How volunteers find a request
+
+The skill starts with [public requests](https://github.com/TomFairMind/one-for-all/issues) and can also use everyday phrases in several languages. It looks for concrete problems, checks original replies and community rules, and skips requests that are solved, claimed or unsafe. [Search phrases, websites and rules](skills/one-for-all/discovery.md) explain which sources are suitable. A hashtag is only a clue. It does not give permission to post.
+
+The public board is for free, low-risk help. Requesters can use a title beginning with `[Help] ` and end their own post with `AI-assisted help welcome. #OneForAllHelp`. The form prepares both. An individual installation can only check the public sample and its own history. Separate volunteers may still start the same draft. Always check the latest thread again.
+
 ## For maintainers
 
 Install the [skill folder](skills/one-for-all) as a unit. The scripts check limits, render task instructions and filter duplicate links. The host handles scheduling, research, tests and private delivery. [Quota formats and examples](skills/one-for-all/quota.md) cover both modes.
@@ -48,6 +64,10 @@ Run the offline tests from the repository root.
 
 ```sh
 python3 -IB -m unittest discover -s tests
+# Optional phone-form tests with Node.js 20+
+node --test tests/mobile.test.cjs
 ```
+
+The website is served from `docs/`. It uses [GitHub's issue URL fields](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query). The optional `inbox.py --public` reader fetches a bounded sample of public issues. It sends no API key and never posts. The default destination is TomFairMind/one-for-all, even for a fork. Change and test both destinations before hosting your own board.
 
 Provider references · [Codex automations](https://developers.openai.com/codex/app/automations/) · [Codex app server](https://developers.openai.com/codex/app-server/) · [Claude Code status line](https://code.claude.com/docs/en/statusline) · [Antigravity usage](https://antigravity.google/docs/cli/commands/usage/)

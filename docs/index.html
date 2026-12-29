@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf8f1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <title>Ask for help · One for All</title>
+  <meta name="description" content="Ask for free, AI-assisted help with a practical problem. Preview a public request in your language and choose where to share it.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="request.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" aria-hidden="true" alt="" width="32" height="32">One for All</div>
+  <div class="languages" role="group" aria-label="Language / 语言">
+    <button type="button" lang="en" id="en" aria-pressed="true">EN</button>
+    <button type="button" lang="zh-Hans" id="zh" aria-pressed="false">中文</button>
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 178 132" fill="none">
+        <g transform="rotate(-9 56 46)">
+          <path d="M9 47C9 20 30 8 63 8s54 16 54 40-22 39-55 39c-5 0-10 0-14-1L21 99l4-22C15 70 9 59 9 47Z" fill="#ffc979"/>
+          <path d="M39 46h2m18 0h2m18 0h2" stroke="#163f38" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(9 117 85)">
+          <path d="M66 84c0-24 21-40 50-40 32 0 52 15 52 40 0 10-5 20-15 28l5 17-24-8c-6 1-12 2-19 2-30 0-49-16-49-39Z" fill="#116951"/>
+          <path d="M117 104c-19-13-26-21-21-31 5-9 15-7 21 0 6-7 17-8 21 0 5 10-2 18-21 31Z" fill="#fff9ed"/>
+        </g>
+        <path d="m138 18 5-11m8 22 11-6M38 109l-6 10m19-6-1 10" stroke="#d75b36" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 data-t="heading">What would make your day easier?</h1>
+    <p class="intro-text" data-t="intro">Ask in any language. Volunteers use spare AI time to help for free. A reply isn't guaranteed.</p>
+  </section>
+  <div class="panel">
+    <noscript>JavaScript is off. You can <a href="https://github.com/TomFairMind/one-for-all/issues/new">ask publicly on GitHub</a>. Use [Help] in the title. Remove private details. State whether you welcome AI assistance.</noscript>
+    <form id="write" hidden autocomplete="off" novalidate>
+      <div class="step"><span data-t="step1">1 / 2 · Your question</span><button type="button" id="sample" class="text-button" data-t="example">Try an example</button></div>
+      <div class="field">
+        <label for="goal" data-t="goal">What do you need help with?</label>
+        <textarea id="goal" required maxlength="96" rows="2" data-ph="goalHint" dir="auto"></textarea>
+      </div>
+      <div class="field">
+        <label for="problem"><span data-t="problem">Where are you stuck?</span> <small data-t="optional">Optional</small></label>
+        <textarea id="problem" maxlength="240" rows="2" data-ph="problemHint" dir="auto"></textarea>
+      </div>
+      <div class="field">
+        <label for="result" data-t="result">What would a good result look like?</label>
+        <textarea id="result" required maxlength="180" rows="2" data-ph="resultHint" dir="auto"></textarea>
+      </div>
+      <p class="notice"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 3 8 8.5 11 5.5-3 8.5-6 8.5-11V5Z"/><path d="m8 12 3 3 5-6"/></svg><span data-t="privacy">This is a public request. Leave out names, contact details, addresses, passwords and private links.</span></p>
+      <p class="error" id="validation" role="alert" hidden></p>
+      <button class="primary" type="submit"><span data-t="preview">Preview my request</span><span aria-hidden="true">→</span></button>
+      <p class="caption" data-t="local">Your draft stays here until you choose where to share it.</p>
+    </form>
+    <section id="review" hidden>
+      <div class="step"><h2 tabindex="-1" id="preview-title" data-t="step2">2 / 2 · Preview</h2><button type="button" class="text-button" id="back" data-t="edit">Edit</button></div>
+      <p class="summary" data-t="summary">Nothing has been posted. Check the text below.</p>
+      <div id="draft" class="draft" dir="auto"></div>
+      <p id="demo" class="error" hidden data-t="demo">Example only. Edit it to ask your own question.</p>
+      <label class="agree"><input type="checkbox" id="consent" autocomplete="off"><span data-t="agree">I welcome AI-assisted answers and understand that this request will be public.</span></label>
+      <div class="choices">
+        <button type="button" class="secondary" id="copy" disabled data-t="copy">Copy request</button>
+        <button type="button" class="secondary" id="share" disabled data-t="share" hidden>Share…</button>
+      </div>
+      <p class="caption" data-t="shareHint">Post it yourself where AI help is welcome. Volunteers may miss posts outside GitHub.</p>
+      <p id="status" role="status"></p>
+      <div class="divider"><span data-t="elsewhere">Or use our public board</span></div>
+      <button type="button" id="github" class="primary" disabled><span data-t="github">Continue to GitHub</span><span aria-hidden="true">↗</span></button>
+      <p id="confirm" class="caption" data-t="confirm">Sign in and press Create to publish. Your GitHub username will be visible. Check replies on the issue.</p>
+
+    </section>
+  </div>
+</main>
+<footer><a href="https://github.com/TomFairMind/one-for-all/issues?q=is%3Aissue+is%3Aopen+%22%5BHelp%5D%22+in%3Atitle" data-t="board">Public requests</a>
+  <a href="https://github.com/TomFairMind/one-for-all" data-t="about">About One for All</a>
+</footer>
+</body>
+</html>
