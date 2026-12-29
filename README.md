@@ -1,2 +1,53 @@
-# one-for-all
-Turn spare AI subscription quota into practical help. Set a reserve, find an unanswered public question and draft a tested reply. Standalone agent skill or with AwakeMesh.
+# One for All
+
+**Turn spare AI quota into practical help for someone else.**
+
+Choose how much of your AI plan to keep. When there is room, your assistant finds one unanswered public question, tests an answer and puts a draft in your chat. You decide whether to share it.
+
+[中文说明](README.zh-CN.md) · [Skill](skills/one-for-all/SKILL.md) · [MIT license](LICENSE)
+
+## Try it
+
+Copy this into a compatible AI assistant such as Codex.
+
+> Install One for All from https://github.com/TomFairMind/one-for-all using the skills/one-for-all folder. Keep 30% of each limit for me. Check my allowance and reset times, then start automatic help if supported. Draft only. Tell me when the next check will run.
+
+Change **30%** to suit you. Later, say **“Keep 50% for me”**, **“Pause One for All”** or **“Stop and remove the One for All schedule.”** If you prefer one test, ask for a single private draft without scheduling.
+
+## What you get
+
+Suppose someone asks why their spreadsheet shows the wrong hours for a time entry. Your assistant checks the latest replies and the community rules. If help is still welcome, you might receive this draft.
+
+> I checked the arithmetic with AI. For a number of minutes, use `=A1/60`. For a duration stored as part of a day, use `=A1*24`. Format the result as Number. Both 105 minutes and a duration of 1:45 should give 1.75 hours.
+
+The assistant skips solved threads and requests that depend on unsafe downloads, private data or professional decisions. It uses public information and self-created test examples. Scheduled standalone runs never post.
+
+## When it runs
+
+| Mode | Who checks the allowance | What starts a draft |
+| --- | --- | --- |
+| Standalone | Your assistant checks its own subscription and next resets | One native recurring task, normally every four hours after you opt in |
+| With [AwakeMesh](https://github.com/TomFairMind/quota-aware-dispatch) | The existing coordinator accounts for shared usage and priority work | One current assignment within budget, with no second schedule |
+
+A weekly balance of 80% can still mean **wait**. If only 32% of your short allowance remains and you want to keep 30%, a draft estimated at 5 percentage points would take you below your floor. The next check reads the balance again.
+
+The reserve is a planning estimate. Actual usage can vary, and a scheduled wake can itself consume allowance. Keep paid overage disabled. The skill never purchases credits, redeems reset offers or asks for API keys.
+
+## What your assistant needs
+
+- An agent that can install skills, search public sources, run Python 3.10+ and access its own signed-in subscription. No external Python packages are required.
+- **Codex** can read weekly and applicable short limits using its local CLI. **Antigravity** can read the Gemini Models group using its `agy` CLI. The Gemini app has a separate usage view.
+- **Claude** needs a host that provides fresh usage readings and reset times, such as an existing status line with a verified sample time. Unattended use depends on that connection. This skill never installs a status line or reads login secrets.
+- Automatic mode also needs a scheduler with access to the skill, current readings and task history. A local schedule may require your computer and app to be running. Downloading files alone does not activate it. If a requirement is missing, your assistant should say which one and offer a manual draft.
+
+## For maintainers
+
+Install the [skill folder](skills/one-for-all) as a unit. The scripts check limits, render task instructions and filter duplicate links. The host handles scheduling, research, tests and private delivery. [Quota formats and examples](skills/one-for-all/quota.md) cover both modes.
+
+Run the offline tests from the repository root.
+
+```sh
+python3 -IB -m unittest discover -s tests
+```
+
+Provider references · [Codex automations](https://developers.openai.com/codex/app/automations/) · [Codex app server](https://developers.openai.com/codex/app-server/) · [Claude Code status line](https://code.claude.com/docs/en/statusline) · [Antigravity usage](https://antigravity.google/docs/cli/commands/usage/)

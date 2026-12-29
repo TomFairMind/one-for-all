@@ -1,0 +1,4 @@
+interface:
+  display_name: "One for All"
+  short_description: "Use spare AI allowance to draft practical help"
+  default_prompt: "Use $one-for-all to check whether I can help someone using spare subscription quota. Keep 30% in reserve and show me a draft. If AwakeMesh manages this, use its assignment."
