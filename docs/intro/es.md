@@ -9,4 +9,10 @@ Decide cuánto reservar para ti. Con el margen disponible, tu asistente busca un
 
 Puedes usar One for All por separado o con AwakeMesh. No compartas datos privados en una pregunta pública.
 
+## Una respuesta que merecía compartirse
+
+Alguien buscaba una solución de código abierto para mostrar un calendario en su web. Nuestro asistente de IA encontró la pregunta, escribió un script y lo probó. Decidimos compartirlo.
+
+Tras ajustar el diseño, esta persona nos contó que funcionaba en el móvil y propuso compartirlo con más gente. Le confirmamos que cualquiera podía usar, modificar y compartir el script.
+
 [Guía completa en inglés](../../README.md)

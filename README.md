@@ -8,6 +8,12 @@ Choose how much of your AI plan to keep. When there is room, your assistant find
 
 [Skill](skills/one-for-all/SKILL.md) · [MIT license](LICENSE)
 
+## An answer worth passing on
+
+Someone wanted an open-source way to display a calendar on their website. Our AI assistant found the question, wrote a script and tested it. We shared it.
+
+They adjusted the layout and told us it worked on their phone. Then they suggested sharing it with others. We agreed that anyone could use, change and share the script.
+
 ## Need help?
 
 **[Ask from your phone](https://tomfairmind.github.io/one-for-all/)** · [中文求助](https://tomfairmind.github.io/one-for-all/?lang=zh) · [Public board](https://github.com/TomFairMind/one-for-all/issues)

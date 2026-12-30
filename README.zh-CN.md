@@ -4,6 +4,12 @@
 
 用自己富余的 AI 额度，帮别人解决一个实际问题。[One for All](skills/one-for-all/SKILL.md) 会先试验解决办法，再把回复草稿交给你。是否发布由你决定。
 
+## 从得到帮助到想帮别人
+
+有人想用开源工具在网站上展示日历。我们的 AI 助手找到了这个问题，写好脚本并做了测试。我们确认后，把脚本分享给了对方。
+
+对方稍微调整了排版，告诉我们在手机上也能用，接着提议把这个办法分享给更多人。我们欣然同意，任何人都可以使用、修改和分享这份脚本。
+
 ## 想请人帮忙？
 
 **[手机直接求助](https://tomfairmind.github.io/one-for-all/?lang=zh)** · [查看公开求助区](https://github.com/TomFairMind/one-for-all/issues)
