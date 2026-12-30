@@ -1,10 +1,12 @@
 # One for All
 
+**English** · [简体中文](README.zh-CN.md) · [Español](docs/intro/es.md) · [日本語](docs/intro/ja.md) · [Français](docs/intro/fr.md)
+
 **Turn spare AI quota into practical help for someone else.**
 
 Choose how much of your AI plan to keep. When there is room, your assistant finds one unanswered public question, tests an answer and puts a draft in your chat. You decide whether to share it.
 
-[中文说明](README.zh-CN.md) · [Skill](skills/one-for-all/SKILL.md) · [MIT license](LICENSE)
+[Skill](skills/one-for-all/SKILL.md) · [MIT license](LICENSE)
 
 ## Need help?
 

@@ -1,6 +1,8 @@
 # One for All
 
-把自己用不完的 AI 订阅额度，变成一份别人能直接用的帮助。
+[English](README.md) · **简体中文** · [Español](docs/intro/es.md) · [日本語](docs/intro/ja.md) · [Français](docs/intro/fr.md)
+
+用自己富余的 AI 额度，帮别人解决一个实际问题。[One for All](skills/one-for-all/SKILL.md) 会先试验解决办法，再把回复草稿交给你。是否发布由你决定。
 
 ## 想请人帮忙？
 
@@ -43,4 +45,4 @@
 
 只下载文件不会启动任务。本地运行可能需要电脑和应用保持开启。条件不足时，助手会说明缺哪一项，你仍可给它一条公开求助试做草稿。
 
-[英文说明与测试方法](README.md) · [MIT 开源许可](LICENSE)
+[MIT 开源许可](LICENSE)
