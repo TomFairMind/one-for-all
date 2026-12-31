@@ -5,7 +5,7 @@ const strings = {
   en: {
     title: 'Ask for help · One for All',
     heading: 'What would make your day easier?',
-    intro: "Ask in any language. Volunteers use spare AI time to help for free. A reply isn't guaranteed.",
+    intro: "Ask in any language. Volunteers use spare AI time to help for free. A reply isn't guaranteed. Our board requires a GitHub account. You can also copy your draft.",
     step1: '1 / 2 · Your question', example: 'Try an example', clear: 'Clear example',
     goal: 'What do you need help with?', goalHint: 'A weekly planner for my parents',
     problem: 'Where are you stuck?', optional: 'Optional', problemHint: 'I only have a phone. Most templates use tiny text.',
@@ -24,11 +24,13 @@ const strings = {
     manual: 'Select and copy the preview above. Nothing has been sent.',
     shareDone: 'Check the app you chose to see whether the post went through.',
     long: 'Copy first, then open GitHub and paste your text into the description. Start the title with [Help].',
+    next: 'Ask another question', copyTitle: 'Copy title', copyBody: 'Copy description',
+    retry: 'I did not post. Reopen my draft', digits: 'This looks like a phone number. Remove contact details before sharing.',
     open: 'Open a blank GitHub issue', opened: 'Finish in GitHub. If you posted already, check your issue before trying again.'
   },
   zh: {
     title: '发起求助 · One for All',
-    heading: '想请人帮个忙？', intro: '用你熟悉的语言说说困难。志愿者会用闲置的 AI 额度免费帮忙，无法保证每条都有回复。',
+    heading: '想请人帮个忙？', intro: '用你熟悉的语言说说困难。志愿者会用闲置的 AI 额度免费帮忙，无法保证每条都有回复。公开求助板需要 GitHub 账号，也可以只复制草稿。',
     step1: '1 / 2 · 写下问题', example: '试填示例', clear: '清空示例',
     goal: '你想做什么？', goalHint: '给爸妈做一张每周计划表',
     problem: '现在卡在哪里？', optional: '选填', problemHint: '我只有手机，找到的模板字都太小。',
@@ -47,6 +49,8 @@ const strings = {
     manual: '请选中上方文案自行复制。尚未发送。',
     shareDone: '请到你选择的应用确认是否发布成功。',
     long: '内容较长，请先复制，再打开 GitHub 粘贴到正文，标题请以 [Help] 开头。',
+    next: '另问一题', copyTitle: '复制标题', copyBody: '复制正文',
+    retry: '我还没发布，重新打开草稿', digits: '这串数字像电话号码，请移除联系方式。',
     open: '打开 GitHub 空白求助帖', opened: '请在 GitHub 完成发布。如果已经发过，请先核对原帖，以免重复。'
   }
 };
@@ -56,9 +60,20 @@ function validate(values) {
   for (const key of fields) {
     const value = clean(values[key]).normalize('NFKC');
     if (!value && key !== 'problem') return [key, 'missing'];
-    if (/@|https?:|www\.|(?:\d[\s().+-]*){8,}|(?:password|passcode|api[_ -]?key|密码|验证码)\s*[:=：]|[\u202A-\u202E\u2066-\u2069]/iu.test(value)) {
+    const checked = value.replace(/\[@[\p{L}_][\p{L}\p{N}_ ]{0,48}\]/gu, '#');
+    if (/@|https?:|www\.|(?:password|passcode|api[_ -]?key|密码|验证码)\s*(?:[:=：]|是|\bis\b|\d)|[\u202A-\u202E\u2066-\u2069]/iu.test(checked)) {
       return [key, 'unsafe'];
     }
+    // Allow calendar dates, without relaxing the check for eight-digit phone numbers.
+    const numbers = value.replace(/(^|[^\d+.\-])((?:19|20)\d{2})-((?:19|20)\d{2})(?![\d.\-])/gu,
+      (whole, prefix, year, next) => Number(next) === Number(year) + 1 ? prefix + '#' : whole)
+      .replace(/(^|[^\d+.-])((?:19|20)\d{2}-\d{2}-\d{2})(?![\d.-])/gu,
+      (whole, prefix, date) => {
+        const parsed = new Date(date + 'T00:00:00Z');
+        return Number.isFinite(parsed.getTime()) && parsed.toISOString().startsWith(date)
+          ? prefix + '#' : whole;
+      });
+    if (/(?:\d[\s().+-]*){8,}/u.test(numbers)) return [key, 'digits'];
   }
 }
 function requestId() {
@@ -76,7 +91,7 @@ function compose(values, lang, consent, ref) {
   url.searchParams.set('title', title);
   url.searchParams.set('body', body);
   const long = url.href.length > 1900;
-  return {text, long, href: consent && !validate(values) ? (long ? board : url.href) : null};
+  return {title, body, text, long, href: consent && !validate(values) ? (long ? board : url.href) : null};
 }
 
 function start() {
@@ -84,7 +99,7 @@ function start() {
   const pref = new URLSearchParams(location.search).get('lang') || navigator.language;
   let lang = /^zh/i.test(pref) ? 'zh' : 'en';
   let sample = false;
-  const ref = requestId();
+  let ref = requestId();
   let opened = false;
   const values = () => Object.fromEntries(fields.map(id => [id, el(id).value]));
   const current = () => compose(values(), lang, !sample && el('consent').checked, ref);
@@ -100,6 +115,9 @@ function start() {
     for (const key of ['copy', 'share', 'github']) el(key).disabled = !view.href || (key === 'github' && opened);
     el('github').querySelector('span').textContent = strings[lang][view.long ? 'open' : 'github'];
     el('confirm').textContent = strings[lang][view.long ? 'long' : 'confirm'];
+    el('longCopy').hidden = !view.long || !view.href;
+    el('next').hidden = !opened && !view.href;
+    el('retry').hidden = !opened || !view.href;
     el('status').textContent = opened ? strings[lang].opened : '';
   }
   function updateExample() {
@@ -171,20 +189,45 @@ function start() {
     updateActions();
     window.open(view.href, '_blank', 'noopener,noreferrer');
   };
-  el('copy').onclick = async () => {
+  el('retry').onclick = () => {
+    if (!opened || !current().href) return;
+    opened = false;
+    el('github').onclick();
+  };
+  el('next').onclick = () => {
+    if (!current().href && !opened) return;
+    ref = requestId();
+    opened = false;
+    sample = false;
+    for (const key of fields) el(key).value = '';
+    el('back').click();
+    resetErrors();
+    updateExample();
+    updateActions();
+  };
+  async function copyPart(part) {
     if (!current().href) return;
     try {
-      await navigator.clipboard.writeText(current().text);
+      await navigator.clipboard.writeText(current()[part]);
       el('status').textContent = strings[lang].copied;
     } catch {
+      const view = current();
       const range = document.createRange();
       range.selectNodeContents(el('draft'));
+      if (part !== 'text') {
+        const start = part === 'title' ? 0 : view.title.length + 2;
+        range.setStart(el('draft').firstChild, start);
+        range.setEnd(el('draft').firstChild, start + view[part].length);
+      }
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
       el('status').textContent = strings[lang].manual;
     }
   };
+  el('copy').onclick = () => copyPart('text');
+  el('copyTitle').onclick = () => copyPart('title');
+  el('copyBody').onclick = () => copyPart('body');
   el('share').hidden = typeof navigator.share !== 'function';
   el('share').onclick = async () => {
     if (!current().href) return;

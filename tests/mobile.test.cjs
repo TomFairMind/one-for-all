@@ -47,3 +47,19 @@ test('one draft carries the same code in both languages and both destinations', 
     assert(new URL(draft.href).searchParams.get('body').includes(ref));
   }
 });
+
+test('allow real ISO dates and keep contact details blocked', () => {
+  for (const goal of ['2027-01-01 起的周计划','Plan for 2028-02-29']) {
+    assert.equal(validate({...form,goal}),undefined);
+  }
+  for (const goal of ['2027-02-29','02123456','+2027-01-01','2027-01-01 02123456','２０２７０１０１','+64 21 123 4567']) {
+    assert.equal(compose({...form,goal},'zh',true).href,null);
+  }
+});
+
+test('allow typical planning and table examples without opening a contact bypass', () => {
+  for (const goal of ['2026-2027学年校历','SUM([@数量])']) assert.equal(validate({...form,goal}),undefined);
+  for (const goal of ['密码是123456','2026-2027 021 555 0123','[@user] contact@example.com','[@my.name]','2026-2028-01-02']) {
+    assert.equal(compose({...form,goal},'zh',true).href,null);
+  }
+});

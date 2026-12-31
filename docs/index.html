@@ -70,10 +70,16 @@
         <button type="button" class="secondary" id="copy" disabled data-t="copy">Copy request</button>
         <button type="button" class="secondary" id="share" disabled data-t="share" hidden>Share…</button>
       </div>
+      <div class="choices" id="longCopy" hidden>
+        <button type="button" class="secondary" id="copyTitle" data-t="copyTitle">Copy title</button>
+        <button type="button" class="secondary" id="copyBody" data-t="copyBody">Copy description</button>
+      </div>
       <p class="caption" data-t="shareHint">Post it yourself where AI help is welcome. Volunteers may miss posts outside GitHub.</p>
       <p id="status" role="status"></p>
       <div class="divider"><span data-t="elsewhere">Or use our public board</span></div>
       <button type="button" id="github" class="primary" disabled><span data-t="github">Continue to GitHub</span><span aria-hidden="true">↗</span></button>
+      <button type="button" id="retry" class="secondary" data-t="retry" hidden>I did not post. Reopen my draft</button>
+      <button type="button" class="text-button" id="next" data-t="next" hidden>Ask another question</button>
       <p id="confirm" class="caption" data-t="confirm">Sign in and press Create to publish. Your GitHub username will be visible. Check replies on the issue.</p>
 
     </section>
