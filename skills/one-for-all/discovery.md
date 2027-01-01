@@ -2,6 +2,12 @@
 
 One run has **two searches, three distinct original threads and one private draft** at most. These are ceilings across all sources and helpers. Use a stated URL alone when supplied. First respect the quota decision, project scope and prior receipts. If browsing is restricted, say unknown. Do not bypass restrictions or subscribe to a new service.
 
+## X requests and feedback
+
+When X help is enabled by the owner or explicitly assigned, read [Find a useful match on X](x-help.md) after the quota check. Review due feedback before any new search, including the public board. If it needs work, use this round to verify the reported problem and stop there. This uses the same limits and history. A follow-up is never a second outreach opportunity.
+
+For a standalone volunteer who explicitly asks to include X, add `--x-help` to the existing setup command. Preserve their provider, reserve and interval. Update the same task and verify the saved prompt. For AwakeMesh use the assignment only.
+
 ## If the user is asking for help
 
 Offer the [phone form](https://tomfairmind.github.io/one-for-all/) or [中文入口](https://tomfairmind.github.io/one-for-all/?lang=zh). No skill installation is needed to ask. Help them describe the goal, where they got stuck and what they could use. Never write a consent statement on someone's behalf without their agreement. A public post exposes the text and the posting profile. Remove private details and personal links first. Never submit the form for them.
@@ -48,7 +54,7 @@ Recheck current terms and each community before access, use and delivery. If the
 | [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/) | For Office questions check accepted and AI-first replies. Prepare one tested solution for a human to review and submit, name the AI service and cite primary sources. No automatic submissions. [AI policy](https://learn.microsoft.com/en-us/answers/support/ai-usage-policy) · [conduct](https://learn.microsoft.com/en-us/answers/support/code-of-conduct). |
 | [Reddit](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy) | Skip agent access including search and reading by default. Only proceed within explicit platform approval and community rules. No workarounds via mirrors. [Disclose AI](https://support.reddithelp.com/hc/en-us/articles/41180423371156-Manipulated-Content-and-Misleading-Behavior) when allowed. |
 | [V2EX](https://www.v2ex.com/about) and [Stack Overflow](https://stackoverflow.com/help/gen-ai-policy) | Exclude from AI-answer destinations. Never post a generated reply or suggest pasting one there. |
-| [X](https://help.x.com/en/rules-and-policies/x-automation) | Permitted discovery only. Do not scrape, auto-reply, mention or DM. Hashtags alone do not opt anyone into automated replies. |
+| [X](https://help.x.com/en/rules-and-policies/x-automation) | Permitted read-only discovery and feedback checks only. Do not scrape, auto-reply, mention or DM. Hashtags alone do not opt anyone into automated replies. |
 | [Catchafire](https://help.catchafire.org/en/articles/1971839-for-volunteers-a-guide-to-applying-for-projects-calls) and [SEEK Volunteer NZ](https://seekvolunteer.co.nz/volunteering/in-online-or-remote) | Look for recurring needs in public project descriptions where permitted. Application-based roles are for human volunteers. No automated application, offer, contact or claim. |
 
 A match can be useful, or unsuitable, in any language. Use whichever of current community rules and user permissions is more restrictive.

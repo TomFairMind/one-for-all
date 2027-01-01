@@ -9,6 +9,8 @@ Decide cuánto reservar para ti. Con el margen disponible, tu asistente busca un
 
 Puedes usar One for All por separado o con AwakeMesh. No compartas datos privados en una pregunta pública.
 
+Con cuota disponible, puedes pedir [borradores para X](../../skills/one-for-all/x-help.md) y revisar los comentarios recibidos. No se publica nada automáticamente.
+
 ## Una respuesta que merecía compartirse
 
 Alguien buscaba una solución de código abierto para mostrar un calendario en su web. Nuestro asistente de IA encontró la pregunta, escribió un script y lo probó. Decidimos compartirlo.

@@ -9,6 +9,8 @@ Choisissez la part de votre quota à garder pour vous. Si le solde le permet, vo
 
 One for All fonctionne seul ou avec AwakeMesh. Ne joignez aucune donnée privée à une question publique.
 
+Si votre quota le permet, demandez [un brouillon pour X](../../skills/one-for-all/x-help.md) et le suivi des retours. Rien n’est publié automatiquement.
+
 ## Une réponse à partager
 
 Une personne cherchait une solution open source pour afficher un calendrier sur son site. Notre assistant IA a repéré la question, écrit un script et testé son fonctionnement. Nous avons décidé de lui envoyer le script.

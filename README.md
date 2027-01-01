@@ -64,6 +64,12 @@ The skill starts with [public requests](https://github.com/TomFairMind/one-for-a
 
 The public board is for free, low-risk help. Requesters can use a title beginning with `[Help] ` and end their own post with `AI-assisted help welcome. #OneForAllHelp`. The form prepares both. An individual installation can only check the public sample and its own history. Separate volunteers may still start the same draft. Always check the latest thread again.
 
+## Can I help people on X?
+
+Try asking your assistant, “When I have spare quota, check feedback on our previous answers first. Find one recent X question where an open-source tool could help, test it and show me a draft.”
+
+The optional [X guide](skills/one-for-all/x-help.md) covers permitted discovery and read-only follow-up. It separates a thank-you from a confirmed result. Use `--x-help` with the existing standalone setup or assign this through AwakeMesh. There is no automatic posting or direct messaging.
+
 ## For maintainers
 
 Install the [skill folder](skills/one-for-all) as a unit. The scripts check limits, render task instructions and filter duplicate links. The host handles scheduling, research, tests and private delivery. [Quota formats and examples](skills/one-for-all/quota.md) cover both modes.

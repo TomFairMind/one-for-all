@@ -13,6 +13,15 @@ def thread_key(url):
             or page.username is not None or page.port not in (None, 80, 443)):
         raise ValueError("Use a plain HTTP(S) link")
     host, path = page.hostname, page.path.rstrip("/") or "/"
+    if host in ("x.com", "www.x.com", "mobile.x.com", "twitter.com",
+                "www.twitter.com", "mobile.twitter.com", "m.twitter.com"):
+        # A status ID survives account renames, app share tags and media views.
+        # A reply has its own ID. Only the actual thread can prove its parent.
+        match = re.fullmatch(
+            r"/(?:[a-z0-9_]{1,15}/status(?:es)?|i/web/status)/([1-9][0-9]{0,19})"
+            r"(?:/(?:photo|video)/[1-9][0-9]*)?", path, re.I | re.ASCII)
+        if match:
+            return ("x", match[1])
     if host in ("github.com", "www.github.com"):
         match = re.fullmatch(r"/([\w.-]+/[\w.-]+)/(issues|discussions)/(\d+)(?:/comments/\d+)?", path, re.I)
         if match:
